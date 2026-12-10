@@ -357,11 +357,11 @@
 
 <section id="pipeline" class="section alt">
   <div class="wrap">
-    <h2>后训练流程。<span>分工况动作锚定<span class="sm">与</span>24 步（0.48 s）PPO-WM。</span></h2>
+    <h2>后训练流程。<span>分工况 anchor<span class="sm">与</span>24 步（0.48 s）PPO-WM。</span></h2>
     <div class="flow">
       <div><div class="idx">01</div><div class="ft">基模预训练</div><div class="fd"><span>纳入延迟、力矩滞后与摩擦</span><span>加入 26 Hz 触地振铃噪声</span><span>覆盖仿真与真机共性差异</span></div></div>
       <div><div class="idx">02</div><div class="ft">机载日志</div><div class="fd"><span>约 1.5–2 min 200 Hz 日志</span><span>RTS 离线速度估计</span><span>整轨 2× 左右镜像增广</span></div></div>
-      <div><div class="idx">03</div><div class="ft">分工况动作锚定</div><div class="fd"><span>旧工况 66% / 空载 10%</span><span>已学后悬 12%（均锚定 2.0）</span><span>在学前悬 12%（不加锚定）</span></div></div>
+      <div><div class="idx">03</div><div class="ft">分工况 anchor</div><div class="fd"><span>旧工况 66% / 空载 10%</span><span>已学后悬 12%（均锚定 2.0）</span><span>在学前悬 12%（不加锚定）</span></div></div>
       <div><div class="idx">04</div><div class="ft">World model 更新</div><div class="fd"><span>仅更新 100 步，动力学 1.0×</span><span>Fast 冻结，Slow 0.1× 微调</span><span>过旧能力检查后进入 PPO</span></div></div>
       <div><div class="idx">05</div><div class="ft">PPO-WM 策略更新</div><div class="fd"><span>24 步（0.48 s）无反传展开</span><span>新旧子集独立 KL 限步</span><span>配对历史镜像约束（w = 1.5）</span></div></div>
     </div>
