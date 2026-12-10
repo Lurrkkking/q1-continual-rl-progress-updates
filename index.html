@@ -120,7 +120,7 @@
   .flow > div { border-top: 1px solid #d2d2d7; padding-top: 20px; }
   .flow .idx { font-size: 13px; color: #86868b; }
   .flow .ft { font-size: 17px; font-weight: 600; margin: 8px 0; letter-spacing: -0.01em; }
-  .flow .fd { font-size: 14px; color: #6e6e73; line-height: 1.6; }
+  .flow .fd { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: #6e6e73; line-height: 1.5; }
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .card { background: #ffffff; border-radius: 24px; padding: 40px; border: none; }
   .bignums { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; padding-top: 28px; border-top: 1px solid #e5e5ea; }
@@ -283,11 +283,60 @@
           <div><div class="num">2.43° → 1.23°</div><div class="lbl">前悬 · 误差下降 49%（M1 时为 2.44°）</div></div>
           <div><div class="num">1.19° → 1.07°</div><div class="lbl">空载 · 未见退化</div></div>
         </div>
-        <p class="subhead" style="margin-top:36px;">M2 在两种负载下的踝关节静态偏置（同一权重）</p>
-        <div class="nums n2">
-          <div><div class="num">−0.090 rad</div><div class="lbl">后悬 · 背屈</div></div>
-          <div><div class="num">+0.083 rad</div><div class="lbl">前悬 · 跖屈</div></div>
-        </div>
+        <p class="subhead" style="margin-top:36px;">同一权重按隐变量输出相反物理补偿（相对 M0 的踝关节偏置）</p>
+        <svg id="ankleSvg" viewBox="0 0 640 190" role="img" aria-label="M2 在后悬与前悬负载下的踝关节相反偏置示意图" style="display:block;width:100%;background:#f5f5f7;border-radius:18px;">
+          <defs>
+            <marker id="ak-dark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1d1d1f"/></marker>
+            <marker id="ak-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0071e3"/></marker>
+            <marker id="ld-dark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1d1d1f"/></marker>
+            <marker id="ld-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#0071e3"/></marker>
+          </defs>
+          <rect width="640" height="190" rx="18" fill="#f5f5f7"/>
+          <line x1="320" y1="22" x2="320" y2="168" stroke="#d2d2d7" stroke-width="1"/>
+          <!-- Left: 后悬 ~2.2 kg (背屈, 顺时针) -->
+          <g>
+            <line x1="34" y1="160" x2="132" y2="160" stroke="#d2d2d7" stroke-width="1.2"/>
+            <line x1="84" y1="148" x2="84" y2="30" stroke="#86868b" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <polyline points="84,152 95,112 89,80" fill="none" stroke="#86868b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M72,160 L116,160 C116,155 111,153 103,153 L90,152 L72,154 Z" fill="#ffffff" stroke="#86868b" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="77" y1="64" x2="88" y2="64" stroke="#1d1d1f" stroke-width="1.8"/>
+            <rect x="85" y="48" width="12" height="32" rx="5" transform="rotate(6 89 80)" fill="#ffffff" stroke="#86868b" stroke-width="1.8"/>
+            <circle cx="93.5" cy="38" r="5.5" fill="#ffffff" stroke="#86868b" stroke-width="1.8"/>
+            <line x1="95.2" y1="37.5" x2="98.2" y2="37.5" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="61" y="52" width="16" height="24" rx="3.5" fill="#1d1d1f"/>
+            <line x1="65" y1="80" x2="55" y2="101" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ld-dark)"/>
+            <path d="M84,122 A30,30 0 0,1 108.3,134.4" fill="none" stroke="#f5f5f7" stroke-width="5"/>
+            <path d="M84,122 A30,30 0 0,1 108.3,134.4" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" marker-end="url(#ak-dark)"/>
+            <circle cx="84" cy="152" r="4" fill="#1d1d1f" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="156" cy="43.5" r="3.5" fill="#1d1d1f"/>
+            <text x="166" y="48" font-size="13" font-weight="600" fill="#1d1d1f">后悬 ~2.2 kg</text>
+            <text x="152" y="92" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="#1d1d1f">−0.090 rad</text>
+            <text x="147" y="114" font-size="12.5" fill="#86868b">（约 −5.2°）</text>
+            <text x="152" y="148" font-size="13" font-weight="600" fill="#1d1d1f">背屈 · 拉回重心</text>
+          </g>
+          <!-- Right: 前悬 ~2.2 kg (跖屈, 逆时针) -->
+          <g>
+            <line x1="354" y1="160" x2="452" y2="160" stroke="#d2d2d7" stroke-width="1.2"/>
+            <line x1="404" y1="148" x2="404" y2="30" stroke="#86868b" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <polyline points="404,152 395,112 389,80" fill="none" stroke="#86868b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M392,160 L436,160 C436,155 431,153 423,153 L410,152 L392,154 Z" fill="#ffffff" stroke="#86868b" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="391" y1="64" x2="402" y2="64" stroke="#0071e3" stroke-width="1.8"/>
+            <rect x="383" y="48" width="12" height="32" rx="5" transform="rotate(-6 389 80)" fill="#ffffff" stroke="#86868b" stroke-width="1.8"/>
+            <circle cx="385" cy="38" r="5.5" fill="#ffffff" stroke="#86868b" stroke-width="1.8"/>
+            <line x1="386.7" y1="37.5" x2="389.7" y2="37.5" stroke="#86868b" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="401" y="52" width="16" height="24" rx="3.5" fill="#0071e3"/>
+            <line x1="413" y1="80" x2="423" y2="101" stroke="#0071e3" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ld-blue)"/>
+            <path d="M404,122 A30,30 0 0,0 379.7,134.4" fill="none" stroke="#f5f5f7" stroke-width="5"/>
+            <path d="M404,122 A30,30 0 0,0 379.7,134.4" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" marker-end="url(#ak-blue)"/>
+            <circle cx="404" cy="152" r="4" fill="#0071e3" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="476" cy="43.5" r="3.5" fill="#0071e3"/>
+            <text x="486" y="48" font-size="13" font-weight="600" fill="#0071e3">前悬 ~2.2 kg</text>
+            <text x="472" y="92" font-size="24" font-weight="700" letter-spacing="-0.02em" fill="#0071e3">+0.083 rad</text>
+            <text x="467" y="114" font-size="12.5" fill="#86868b">（约 +4.8°）</text>
+            <text x="472" y="148" font-size="13" font-weight="600" fill="#0071e3">跖屈 · 顶住前倾</text>
+          </g>
+        </svg>
+        <p style="font-size:13px;color:#86868b;margin:12px 0 0;line-height:1.6;">同一策略在相反方向的负载下输出符号相反的踝关节偏置，说明策略确实依据 z<sub>slow</sub> 切换补偿动作，而非折中为单一僵硬步态。</p>
       </div>
     </div>
   </div>
@@ -295,13 +344,13 @@
 
 <section id="pipeline" class="section alt">
   <div class="wrap">
-    <h2>后训练流程。<span>分桶 anchor 与 24 步（0.48 s）PPO-WM。</span></h2>
+    <h2>后训练流程。<span>分工况动作锚定与 24 步（0.48 s）PPO-WM。</span></h2>
     <div class="flow">
-      <div><div class="idx">01</div><div class="ft">基模预训练</div><div class="fd">纳入通信延迟、力矩滞后、摩擦与 26 Hz 触地振铃，覆盖仿真与真机间的共性差异。</div></div>
-      <div><div class="idx">02</div><div class="ft">机载日志</div><div class="fd">每种负载约 2 min 200 Hz <code>.q1bin</code>；RTS 离线估速；左右镜像 2× 增广。</div></div>
-      <div><div class="idx">03</div><div class="ft">分桶 anchor</div><div class="fd">仿真旧工况 66% · 真机空载 10% · 已学后悬 12%：anchor 2.0；在学前悬 12%：anchor 0。</div></div>
-      <div><div class="idx">04</div><div class="ft">World model 微调</div><div class="fd">100 步；Fast 0 · Slow 0.1× · Dynamics 1.0×；以 it0 结果作为准入检查。</div></div>
-      <div><div class="idx">05</div><div class="ft">24 步（0.48 s）PPO-WM</div><div class="fd">world model 只做前向 rollout，不反传梯度；<code>max_sub</code> KL；mirror loss 1.5。</div></div>
+      <div><div class="idx">01</div><div class="ft">基模预训练</div><div class="fd"><span>纳入延迟、力矩滞后与摩擦</span><span>加入 26 Hz 触地振铃噪声</span><span>覆盖仿真与真机共性差异</span></div></div>
+      <div><div class="idx">02</div><div class="ft">机载日志</div><div class="fd"><span>约 1.5–2 min 200 Hz 日志</span><span>RTS 离线速度估计</span><span>整轨 2× 左右镜像增广</span></div></div>
+      <div><div class="idx">03</div><div class="ft">分工况动作锚定</div><div class="fd"><span>旧工况 66% / 空载 10%</span><span>已学后悬 12%（均锚定 2.0）</span><span>在学前悬 12%（不加锚定）</span></div></div>
+      <div><div class="idx">04</div><div class="ft">World model 更新</div><div class="fd"><span>仅更新 100 步，动力学 1.0×</span><span>Fast 冻结，Slow 0.1× 微调</span><span>过旧能力检查后进入 PPO</span></div></div>
+      <div><div class="idx">05</div><div class="ft">PPO-WM 策略更新</div><div class="fd"><span>24 步（0.48 s）无反传展开</span><span>新旧子集独立 KL 限步</span><span>配对历史镜像约束（w = 1.5）</span></div></div>
     </div>
     <div class="cards">
       <div class="card">
