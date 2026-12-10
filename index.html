@@ -181,7 +181,7 @@
     <h2>项目动机。<span>面向真实世界的集体持续强化学习。</span></h2>
     <p class="motive-lead">预训练不追求在仿真中穷举真实世界的动力学，<br/>而是得到一个基础运动可靠、具备基本 Sim2Real 鲁棒性、<br/>能通过真实经验持续扩展能力的基模。</p>
     <div class="motive">
-      <div><div class="idx">01</div><div class="mt">以 locomotion 为验证任务</div><div class="md">先在人形机器人行走上打通仿真预训练 → 真机数据采集 → 模型持续更新的完整闭环。</div></div>
+      <div><div class="idx">01</div><div class="mt">暂时以 locomotion 为验证任务</div><div class="md">先在人形机器人行走上打通仿真预训练 → 真机数据采集 → 模型持续更新的完整闭环。</div></div>
       <div><div class="idx">02</div><div class="mt">适度的动力学随机化</div><div class="md">只覆盖常规物理参数与 Sim2Real 差异：执行器延迟、力矩滞后、关节摩擦和传感器噪声；参考 SuperMimic 的 world model 训练思路，不加随机根部速度推扰。</div></div>
       <div><div class="idx">03</div><div class="mt">从单机到集体学习</div><div class="md">闭环验证后，逐步扩展到多机器人共享经验的集体学习，以及全身操作任务。</div></div>
     </div>
