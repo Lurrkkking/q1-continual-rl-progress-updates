@@ -284,11 +284,11 @@
         <p class="subhead">世界模型在真机留出集上的 0.48 s 俯仰预测误差（M0 → M2）</p>
         <div class="nums n3">
           <div><div class="num">2.32° → 1.38°</div><div class="lbl">后悬 · 学完前悬后仅回升 0.07°（M1 为 1.31°）</div></div>
-          <div><div class="num">2.43° → 1.23°</div><div class="lbl">前悬 · 误差下降 49%（M1 时为 2.44°）</div></div>
+          <div><div class="num">2.43° → 1.23°</div><div class="lbl">前悬 · 误差下降 49%<br/>（M1 时为 2.44°）</div></div>
           <div><div class="num">1.19° → 1.07°</div><div class="lbl">空载 · 未见退化</div></div>
         </div>
         <hr class="divider" style="margin:36px 0 32px;" />
-        <p class="subhead">同一权重按隐变量输出相反物理补偿（相对 M0 的踝关节偏置）</p>
+        <h3 class="blk-title" style="font-size:18px;margin:0 0 14px;">同一权重按 latent 输出相反物理补偿<span style="font-size:14px;font-weight:400;color:#86868b;">（相对 M0 的踝关节偏置）</span></h3>
         <svg id="ankleSvg" viewBox="0 0 640 190" role="img" aria-label="M2 在后悬与前悬负载下的踝关节相反偏置示意图" style="display:block;width:100%;background:#f5f5f7;border-radius:18px;">
           <defs>
             <marker id="ak-dark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1d1d1f"/></marker>
@@ -349,7 +349,7 @@
             <text x="472" y="148" font-size="13" font-weight="600" fill="#0071e3">跖屈 · 顶住前倾</text>
           </g>
         </svg>
-        <p style="font-size:13px;color:#86868b;margin:12px 0 0;line-height:1.6;">同一策略在相反方向的负载下输出符号相反的踝关节偏置，说明策略确实依据 z<sub>slow</sub> 切换补偿动作，而非折中为单一僵硬步态。</p>
+        <p style="font-size:13px;color:#86868b;margin:12px 0 0;line-height:1.6;">同一策略在相反方向的负载下输出符号相反的踝关节偏置，说明策略确实依据 z<sub>slow</sub> 切换补偿动作，<span style="display:block;margin-top:4px;font-size:14.5px;font-weight:500;color:#1d1d1f;">而非折中为单一僵硬步态。</span></p>
       </div>
     </div>
   </div>
@@ -377,7 +377,7 @@
       </div>
       <div class="card">
         <h3 class="blk-title">镜像约束（mirror loss，w = 1.5）</h3>
-        <p class="blk-desc">无镜像约束时，小样本更新会收敛到左右膝 3.5 : 1 的单侧代偿。在世界模型展开时同步构造左右镜像的配对隐变量，再仅对 Actor 施加镜像损失（不向编码器与世界模型反传梯度）。</p>
+        <p class="blk-desc">无镜像约束时，小样本更新会收敛到左右膝 3.5 : 1 的单侧代偿。在世界模型展开时同步构造左右镜像的配对 latent，再仅对 Actor 施加镜像损失（不向编码器与世界模型反传梯度）。</p>
         <div class="legend"><span><i style="background:#0071e3"></i>mirror loss 1.5</span><span><i style="background:#c7c7cc"></i>无镜像约束</span></div><div class="cmp"><div class="clabel">左右膝补偿差</div><div class="cbars"><div class="brow"><div class="btrack"><span class="bar" style="width:9.5%;background:#0071e3"></span></div><span class="bval blue">0.0045 rad</span></div><div class="brow"><div class="btrack"><span class="bar" style="width:100%;background:#c7c7cc"></span></div><span class="bval muted">0.0474 rad</span></div></div></div><div class="cmp"><div class="clabel">空载后退 yaw rate</div><div class="cbars"><div class="brow"><div class="btrack"><span class="bar" style="width:36%;background:#0071e3"></span></div><span class="bval blue">0.44–0.62°/s</span></div><div class="brow"><div class="btrack"><span class="bar" style="width:100%;background:#c7c7cc"></span></div><span class="bval muted">1.47–1.74°/s</span></div></div></div>
         <div class="bignums">
           <div><div class="num">3.5 : 1</div><div class="lbl">无约束时左右膝补偿比</div></div>
