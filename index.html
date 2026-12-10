@@ -354,8 +354,8 @@
     </div>
     <div class="cards">
       <div class="card">
-        <h3 class="blk-title">用 24 步（0.48 s）PPO-WM 替代 BPTT</h3>
-        <p class="blk-desc">离线轨迹较窄（状态与动作共线性 R² ≈ 0.98）。BPTT 经 world model 反传 24 步梯度，容易把策略推向数据未覆盖的区域；PPO-WM 只用 world model 做 0.48 s 前向 rollout。</p>
+        <h3 class="blk-title">用世界模型内 PPO（PPO-WM）替代 BPTT</h3>
+        <p class="blk-desc">确定性策略采出的状态与动作高度绑定（由状态预测动作 R² ≈ 0.98，越近 1 越缺乏动作变化），world model 动作梯度不准，BPTT 24 步反传易钻漏洞。PPO-WM 仅在世界模型内离线前向展开 0.48 s（非真机在线交互），绕开不准的梯度反传，且单卡 4096 并行依然很快（近 20 万步/秒，单次策略更新约 1 分钟）。</p>
         <div class="legend"><span><i style="background:#0071e3"></i>PPO-WM</span><span><i style="background:#c7c7cc"></i>BPTT</span></div><div class="cmp"><div class="clabel">空载 −0.40 m/s 后退实测</div><div class="cbars"><div class="brow"><div class="btrack"><span class="bar" style="width:80%;background:#0071e3"></span></div><span class="bval blue">−0.402 m/s</span></div><div class="brow"><div class="btrack"><span class="bar" style="width:100%;background:#c7c7cc"></span></div><span class="bval muted">−0.505 m/s（+26%）</span></div></div></div>
         <div class="bignums">
           <div><div class="num">+5.86°/s</div><div class="lbl">BPTT：空载后退 yaw rate</div></div>
@@ -364,7 +364,7 @@
       </div>
       <div class="card">
         <h3 class="blk-title">镜像约束（mirror loss，w = 1.5）</h3>
-        <p class="blk-desc">无镜像约束时，小样本更新会收敛到左右膝 3.5 : 1 的单侧代偿。在 rollout 起点用 no_grad 递推镜像历史得到配对 latent，再对 actor 施加镜像损失。</p>
+        <p class="blk-desc">无镜像约束时，小样本更新会收敛到左右膝 3.5 : 1 的单侧代偿。在世界模型展开时同步构造左右镜像的配对隐变量，再仅对 Actor 施加镜像损失（不向编码器与世界模型反传梯度）。</p>
         <div class="legend"><span><i style="background:#0071e3"></i>mirror loss 1.5</span><span><i style="background:#c7c7cc"></i>无镜像约束</span></div><div class="cmp"><div class="clabel">左右膝补偿差</div><div class="cbars"><div class="brow"><div class="btrack"><span class="bar" style="width:9.5%;background:#0071e3"></span></div><span class="bval blue">0.0045 rad</span></div><div class="brow"><div class="btrack"><span class="bar" style="width:100%;background:#c7c7cc"></span></div><span class="bval muted">0.0474 rad</span></div></div></div><div class="cmp"><div class="clabel">空载后退 yaw rate</div><div class="cbars"><div class="brow"><div class="btrack"><span class="bar" style="width:36%;background:#0071e3"></span></div><span class="bval blue">0.44–0.62°/s</span></div><div class="brow"><div class="btrack"><span class="bar" style="width:100%;background:#c7c7cc"></span></div><span class="bval muted">1.47–1.74°/s</span></div></div></div>
         <div class="bignums">
           <div><div class="num">3.5 : 1</div><div class="lbl">无约束时左右膝补偿比</div></div>
