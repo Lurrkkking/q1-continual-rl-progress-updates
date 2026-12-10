@@ -85,6 +85,7 @@
   .tri th .sub { font-weight: 400; }
 
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-items: start; }
   .blk-title { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px; }
   .blk-desc { font-size: 15px; color: #6e6e73; margin: 0 0 30px; line-height: 1.6; }
   .divider { height: 1px; background: #e5e5ea; margin: 48px 0 40px; border: none; }
@@ -131,6 +132,7 @@
 
   .colhead { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 24px; }
   .item { display: grid; grid-template-columns: 52px 1fr; border-top: 1px solid #e5e5ea; padding: 24px 0; }
+  #roadmap .item { grid-template-columns: 36px 1fr; }
   .item:last-child { border-bottom: 1px solid #e5e5ea; }
   .item .i { font-size: 15px; color: #86868b; padding-top: 1px; }
   .item .t { font-size: 17px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
@@ -285,7 +287,8 @@
           <div><div class="num">2.43° → 1.23°</div><div class="lbl">前悬 · 误差下降 49%（M1 时为 2.44°）</div></div>
           <div><div class="num">1.19° → 1.07°</div><div class="lbl">空载 · 未见退化</div></div>
         </div>
-        <p class="subhead" style="margin-top:36px;">同一权重按隐变量输出相反物理补偿（相对 M0 的踝关节偏置）</p>
+        <hr class="divider" style="margin:36px 0 32px;" />
+        <p class="subhead">同一权重按隐变量输出相反物理补偿（相对 M0 的踝关节偏置）</p>
         <svg id="ankleSvg" viewBox="0 0 640 190" role="img" aria-label="M2 在后悬与前悬负载下的踝关节相反偏置示意图" style="display:block;width:100%;background:#f5f5f7;border-radius:18px;">
           <defs>
             <marker id="ak-dark" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5 z" fill="#1d1d1f"/></marker>
@@ -387,20 +390,26 @@
 
 <section id="roadmap" class="section">
   <div class="wrap">
-    <h2>问题与计划。<span><span class="sm lead">先处理</span>顺负载高速工况<span class="sm">与</span>数据自动清洗。</span></h2>
-    <div class="cols" style="gap:72px;">
+    <h2>问题与规划。<span>短期先补高速工况与自动化，<br/>长期走向集体持续学习与全身操作。</span></h2>
+    <div class="cols-3">
       <div>
         <h3 class="colhead">未解决问题</h3>
-        <div class="item"><div class="i">01</div><div><p class="t">顺负载方向高速运动仍会摔倒</p><p class="d">前悬快速前进与后悬快速后退时，摆动腿容易踢到悬挂配重，相关关节力矩接近 20–25 Nm 上限；首轮高速样本也很少（前悬 &gt;0.5 m/s 仅 11 s）。</p></div></div>
+        <div class="item"><div class="i">01</div><div><p class="t">顺负载方向高速运动仍会摔倒</p><p class="d">前悬快速前进与后悬快速后退时，摆动腿容易踢到外挂电脑包，相关关节力矩接近 20–25 Nm 上限；首轮高速样本也很少（前悬 &gt;0.5 m/s 仅 11 s）。</p></div></div>
         <div class="item"><div class="i">02</div><div><p class="t">外力干扰段仍需人工裁切</p><p class="d">倾角阈值识别不了保护绳拉紧悬吊、摔后扶起续录等片段，入池前仍需人工检查。</p></div></div>
         <div class="item"><div class="i">03</div><div><p class="t">未知负载缺少离线选模依据</p><p class="d">非标负载没有对应的仿真模型可测跌倒率；world model 想象回报在训练后期存在轻微高估。</p></div></div>
-        <div class="item"><div class="i">04</div><div><p class="t">多种扰动下的 encoder 容量</p><p class="d">目前两种外挂配重下冻结 Fast encoder 最稳；扩展到 5–10 类以上扰动时是否需要放开联合微调，尚未验证。</p></div></div>
+        <div class="item"><div class="i">04</div><div><p class="t">多种扰动下的 encoder 容量</p><p class="d">目前两种外挂配重下冻结 Fast encoder 最稳；扩展到 5–10 类以上扰动时是否需要联合更新，尚未验证。</p></div></div>
       </div>
       <div>
-        <h3 class="colhead">下一步</h3>
-        <div class="item"><div class="i">01</div><div><p class="t">顺负载高速工况（M2 → M3）</p><p class="d">调整配重挂装减少踢碰；用 M2 逐级提速补采前悬快进与后悬快退数据，更新后悬 <code>a_ref</code>，并标定力矩限制下的安全速度范围。</p></div></div>
+        <h3 class="colhead">近期计划</h3>
+        <div class="item"><div class="i">01</div><div><p class="t">顺负载高速工况（M2 → M3）</p><p class="d">调整配重挂装减少踢碰；用 M2 逐级提速补采前悬快进与后悬快退数据，更新后悬参考动作锚点，并标定力矩限制下的安全速度范围。</p></div></div>
         <div class="item"><div class="i">02</div><div><p class="t">数据自动清洗</p><p class="d">加入保护绳失重检测和摔倒前塌陷段回溯裁切，实现 <code>.q1bin → ARM64 ONNX</code> 全流程自动化。</p></div></div>
         <div class="item"><div class="i">03</div><div><p class="t">第 3 类扰动，然后 2–4 台 Q1 共享数据</p><p class="d">单机接入非对称侧挂或不同摩擦地面并验证不遗忘后，扩展到多台并行采集，共同更新同一 world model 与 policy。</p></div></div>
+      </div>
+      <div>
+        <h3 class="colhead">长期目标</h3>
+        <div class="item"><div class="i">01</div><div><p class="t">Collective Continual RL</p><p class="d">从 2–4 台扩展到更大规模机群并行探索真实环境，跨机共享经验并持续更新同一套世界模型与策略，让单机学到的新工况快速复用至整个机群。</p></div></div>
+        <div class="item"><div class="i">02</div><div><p class="t">Non-prehensile Whole-body Manipulation</p><p class="d">从纯行走走向推、顶、扛、全身协同移物等非抓握接触丰富操作；这类任务涉及难以在仿真中穷举的未知物体与接触动力学，是真机持续学习最契合的落地场景。</p></div></div>
+        <div class="item"><div class="i">03</div><div><p class="t">多任务下的双时间尺度演化</p><p class="d">随着真实工况与任务持续扩充，验证“快循环小样本适应动力学 + 慢循环大数据扩充共享表征”的演化方式，打通采集、清洗、更新与部署的自动闭环。</p></div></div>
       </div>
     </div>
   </div>
